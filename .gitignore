@@ -16,6 +16,8 @@
 # Maven build outputs
 backend/target/
 target/
+backend/uploads/
+uploads/
 
 # Node build and dependency directories
 frontend/node_modules/

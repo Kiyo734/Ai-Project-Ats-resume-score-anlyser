@@ -1,0 +1,44 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /api/v1
+
+spring:
+  application:
+    name: ai-resume-analyzer
+
+  datasource:
+    url: jdbc:mysql://${DB_HOST:bkxenpucq9wvgrjqsily-mysql.services.clever-cloud.com}:${DB_PORT:3306}/${DB_NAME:bkxenpucq9wvgrjqsily}?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+    username: ${DB_USERNAME:upwzx1vcfns7ma9c}
+    password: ${DB_PASSWORD:QQHINlFS56MXxFpGsvln}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 2
+
+  jpa:
+    database-platform: org.hibernate.dialect.MySQLDialect
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+# Custom Security & AI configurations
+app:
+  jwt:
+    secret: ${JWT_SECRET:9a4f2c8d3e7b1a5c6d8e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c}
+    expiration-ms: ${JWT_EXPIRATION_MS:86400000} # 24 Hours
+  ai:
+    gemini:
+      api-key: ${GEMINI_API_KEY:}
+      model: gemini-1.5-flash
+    openai:
+      api-key: ${OPENAI_API_KEY:}
+      model: gpt-4o-mini
